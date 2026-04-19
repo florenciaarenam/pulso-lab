@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulso Lab — Borrador</title>
+  <style>
+    :root {
+      --negro: #111;
+      --blanco: #f9f9f5;
+      --acento: #e85d2f;
+      --secundario: #3a5fc8;
+      --gris: #888;
+      --borde: #e0ddd6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--blanco);
+      color: var(--negro);
+      line-height: 1.7;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .hero .tag {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 400;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--acento);
+    }
+
+    .hero .tagline {
+      font-size: 18px;
+      color: #aaa;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+
+    .hero .sub {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 1px;
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 70px 40px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    section.full {
+      max-width: 100%;
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 70px 40px;
+    }
+
+    section.full .inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .label {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 17px;
+      color: #444;
+      margin-bottom: 16px;
+      max-width: 680px;
+    }
+
+    section.full p {
+      color: #bbb;
+    }
+
+    .highlight {
+      font-size: 22px;
+      color: var(--negro);
+      font-style: italic;
+      border-left: 3px solid var(--acento);
+      padding-left: 20px;
+      margin: 32px 0;
+      max-width: 640px;
+    }
+
+    section.full .highlight {
+      color: var(--blanco);
+    }
+
+    /* CAPAS */
+    .capas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .capa {
+      border: 1px solid var(--borde);
+      padding: 28px;
+      border-radius: 4px;
+    }
+
+    .capa .num {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--acento);
+      margin-bottom: 12px;
+    }
+
+    .capa h3 {
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .capa p {
+      font-size: 14px;
+      color: var(--gris);
+      margin: 0;
+    }
+
+    .capa .precio {
+      margin-top: 14px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: var(--secundario);
+    }
+
+    /* PÚBLICOS */
+    .publicos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .publico {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 28px;
+      border-radius: 4px;
+    }
+
+    .publico h3 {
+      font-size: 16px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: var(--acento);
+    }
+
+    .publico p {
+      font-size: 13px;
+      color: #aaa;
+      margin: 0;
+    }
+
+    /* ROLES */
+    .roles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .roles { grid-template-columns: 1fr; }
+    }
+
+    .rol {
+      padding: 32px;
+      border-radius: 4px;
+    }
+
+    .rol.a { background: #f0ede6; }
+    .rol.b { background: #e8eef8; }
+
+    .rol .nombre {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .rol.a .nombre { color: var(--acento); }
+    .rol.b .nombre { color: var(--secundario); }
+
+    .rol h3 {
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--negro);
+    }
+
+    .rol ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .rol ul li {
+      font-size: 14px;
+      color: #555;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .rol ul li:last-child { border: none; }
+
+    .rol ul li::before {
+      content: "→ ";
+      color: var(--gris);
+    }
+
+    /* FASES */
+    .fases {
+      margin-top: 40px;
+    }
+
+    .fase {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .fase:last-child { border: none; }
+
+    .fase .num {
+      font-family: 'Courier New', monospace;
+      font-size: 36px;
+      color: var(--borde);
+      flex-shrink: 0;
+      width: 48px;
+      line-height: 1;
+    }
+
+    .fase h3 {
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .fase p {
+      font-size: 14px;
+      color: var(--gris);
+      margin: 0;
+    }
+
+    .fase ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    .fase ul li {
+      font-size: 14px;
+      color: #555;
+      padding: 4px 0;
+    }
+
+    .fase ul li::before { content: "· "; color: var(--acento); }
+
+    /* POTENCIAL */
+    .numeros {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .numero {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px solid #333;
+      border-radius: 4px;
+    }
+
+    .numero .big {
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--acento);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .numero p {
+      font-size: 13px;
+      color: #aaa;
+      margin: 0;
+      max-width: 100%;
+    }
+
+    /* CIERRE */
+    .cierre {
+      text-align: center;
+      padding: 80px 40px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .cierre h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+
+    .cierre p {
+      max-width: 480px;
+      margin: 0 auto;
+      color: var(--gris);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--borde);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="tag">Borrador — Abril 2026</div>
+    <h1>Pulso<span>Lab</span></h1>
+    <p class="tagline">IA y herramientas del presente para emprendedores, creativos y equipos que quieren construir diferente.</p>
+    <p class="sub">Mendoza, Argentina → Latinoamérica</p>
+  </div>
+
+  <!-- EL PROBLEMA -->
+  <section>
+    <div class="label">El punto de partida</div>
+    <h2>Hay demasiado ruido y pocos mapas.</h2>
+    <p>La IA llegó para quedarse y la mayoría de las personas no sabe cómo usarla de manera significativa. No falta información — sobra. Lo que falta es acompañamiento real, desde la pregunta "¿quién soy y qué quiero construir?" hasta "estas son las herramientas para hacerlo".</p>
+    <div class="highlight">"No te enseñamos a usar ChatGPT. Te acompañamos a construir la vida y el trabajo que querés, con las herramientas del presente."</div>
+    <p>En Mendoza y en Argentina, este espacio todavía no existe con esta profundidad. Eso es una ventana.</p>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- EL ECOSISTEMA -->
+  <section>
+    <div class="label">El ecosistema</div>
+    <h2>Tres capas, un solo propósito.</h2>
+    <p>Pulso Lab no es un curso suelto. Es un ecosistema que acompaña personas y equipos en distintos momentos de su recorrido.</p>
+
+    <div class="capas">
+      <div class="capa">
+        <div class="num">CAPA 01</div>
+        <h3>Aprendé</h3>
+        <p>Cursos grabados y talleres en vivo. IA para emprendedores, IA para creativos, SEO básico y avanzado. Acceso masivo, precio accesible.</p>
+        <div class="precio">Cursos · Talleres grupales</div>
+      </div>
+      <div class="capa">
+        <div class="num">CAPA 02</div>
+        <h3>Transformate</h3>
+        <p>Programas de acompañamiento grupal. Proceso interno + herramientas externas. Descubrís quién sos antes de decidir qué construir.</p>
+        <div class="precio">Programas · In-company</div>
+      </div>
+      <div class="capa">
+        <div class="num">CAPA 03</div>
+        <h3>Lo hacemos por vos</h3>
+        <p>Brand voice, identidad, automatización de procesos, estrategia de contenido con IA. El creativo que nunca duerme, al servicio de tu proyecto.</p>
+        <div class="precio">Consultoría · Servicios</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- PÚBLICOS -->
+  <section>
+    <div class="label">Para quién</div>
+    <h2>Un mismo método, distintos públicos.</h2>
+    <p>La estructura permite adaptar el contenido sin cambiar la esencia. Podemos hablarle a públicos muy distintos desde el mismo lugar.</p>
+
+    <div class="publicos">
+      <div class="publico">
+        <h3>Emprendedores</h3>
+        <p>Quieren crecer, vender más, automatizar sin perder humanidad. Necesitan resultados concretos.</p>
+      </div>
+      <div class="publico">
+        <h3>Creativos</h3>
+        <p>Diseñadores, escritores, artistas. Quieren expandir su trabajo con IA sin que los reemplace.</p>
+      </div>
+      <div class="publico">
+        <h3>Multipotenciales</h3>
+        <p>Personas con muchas pasiones que no quieren elegir. La filosofía del Lab habla directo a ellos.</p>
+      </div>
+      <div class="publico">
+        <h3>Empresas</h3>
+        <p>Equipos que necesitan mejorar procesos, reducir horas manuales y aumentar productividad. Hablan en números.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="full">
+    <div class="inner">
+      <div class="label">Quiénes lo construimos</div>
+      <h2>Una dupla de dos mundos.</h2>
+      <p>La fortaleza de Pulso Lab es que no viene de un solo ángulo. Viene de adentro y de afuera al mismo tiempo.</p>
+
+      <div class="roles">
+        <div class="rol a">
+          <div class="nombre">Flor</div>
+          <h3>La chispa creativa</h3>
+          <ul>
+            <li>Contenido e identidad de marca</li>
+            <li>Cursos y enseñanza de IA y SEO</li>
+            <li>Coaching y exploración multipotencial</li>
+            <li>Ejercicios creativos y prácticos</li>
+            <li>10 años de experiencia en SEO</li>
+          </ul>
+        </div>
+        <div class="rol b">
+          <div class="nombre">Nik</div>
+          <h3>La raíz estructural</h3>
+          <ul>
+            <li>Arquitectura del negocio y finanzas</li>
+            <li>Estrategia comercial y ventas</li>
+            <li>Contenido de autodescubrimiento</li>
+            <li>Herramientas terapéuticas (gestalt, astrología, yoga)</li>
+            <li>El proceso interior antes de construir</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight">Juntos cubrimos el recorrido completo: de quién sos a qué construís a cómo lo sostenés.</div>
+    </div>
+  </section>
+
+  <!-- FASES -->
+  <section>
+    <div class="label">Cómo arrancamos</div>
+    <h2>Despacio, con foco.</h2>
+    <p>No lanzamos todo a la vez. Construimos con ritmo, sin quemarnos.</p>
+
+    <div class="fases">
+      <div class="fase">
+        <div class="num">01</div>
+        <div>
+          <h3>Meses 1-3 — Cimientos</h3>
+          <p>Mientras seguimos con nuestros trabajos actuales:</p>
+          <ul>
+            <li>Definimos nombre, propuesta y roles en detalle</li>
+            <li>Website simple + LinkedIn activo con contenido semanal</li>
+            <li>Primer taller piloto pequeño para validar (pueden ser ejercicios exploratorios de Nik + herramientas de IA de Flor)</li>
+            <li>Estructura legal y financiera básica</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="num">02</div>
+        <div>
+          <h3>Meses 3-6 — Primer producto</h3>
+          <ul>
+            <li>Primer curso grabado lanzado</li>
+            <li>2-3 clientes de consultoría o sesiones personales</li>
+            <li>Primer programa de acompañamiento grupal</li>
+            <li>Definimos si sumamos servicios "hacemos por vos"</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="num">03</div>
+        <div>
+          <h3>Meses 6-12 — Escala</h3>
+          <ul>
+            <li>Presencia consolidada en Argentina</li>
+            <li>Segmentos diferenciados (emprendedores, empresas, creativos)</li>
+            <li>Primer programa in-company</li>
+            <li>Expansión a otras provincias / online regional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POTENCIAL -->
+  <section class="full">
+    <div class="inner">
+      <div class="label">Por qué ahora</div>
+      <h2>La ventana está abierta.</h2>
+      <p>La adopción de IA en Argentina y Latinoamérica está en etapa temprana. Quien construya presencia y metodología sólida en los próximos 12-18 meses tiene ventaja real.</p>
+
+      <div class="numeros">
+        <div class="numero">
+          <div class="big">4</div>
+          <p>públicos distintos, un solo ecosistema</p>
+        </div>
+        <div class="numero">
+          <div class="big">3</div>
+          <p>capas de servicio con precios escalonados</p>
+        </div>
+        <div class="numero">
+          <div class="big">1</div>
+          <p>marca, una sola presencia digital</p>
+        </div>
+        <div class="numero">
+          <div class="big">∞</div>
+          <p>posibilidad de escalar a digital, regional, por industria</p>
+        </div>
+      </div>
+
+      <div class="highlight">No es un curso de IA más. Es el primer espacio en Argentina que une proceso interior, herramientas reales y acompañamiento humano.</div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <div class="cierre">
+    <div class="label">La pregunta</div>
+    <h2>¿Te sumás?</h2>
+    <p>Este es un borrador. Una invitación a pensar juntos qué podría existir — y qué rol quiere tener cada uno en construirlo.</p>
+  </div>
+
+</body>
+</html>
